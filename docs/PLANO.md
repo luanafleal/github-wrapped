@@ -1,0 +1,691 @@
+# PLANO.md — GitHub Wrapped
+
+## 1. Contexto do projeto
+
+Desenvolver uma aplicação web chamada **GitHub Wrapped**, que gera uma retrospectiva visual da atividade pública de um usuário do GitHub, apresentando suas estatísticas em telas no estilo Stories.
+
+Cada retrospectiva deverá ser armazenada em um banco de dados na nuvem e disponibilizada por meio de um link público para compartilhamento.
+
+### Objetivo principal
+
+Construir uma aplicação funcional utilizando Next.js 16 e aplicar os 10 recursos macro estudados na disciplina Programação para Internet II.
+
+Além de concluir os requisitos técnicos, o desenvolvimento deve servir como oportunidade de aprendizado sobre o Next.js, TypeScript, integração com APIs externas e persistência de dados.
+
+## 2. Tecnologias obrigatórias
+
+| Camada | Tecnologia |
+|---|---|
+| Framework | Next.js 16 |
+| Arquitetura | App Router |
+| Linguagem | TypeScript |
+| Banco de dados | Supabase (PostgreSQL) |
+| API externa | GitHub REST API |
+| Estilização | CSS Modules ou Tailwind CSS |
+| Hospedagem | Vercel |
+| Versionamento | Git e GitHub |
+
+### Regras de segurança
+
+- Utilizar variáveis de ambiente para armazenar credenciais.
+- `GITHUB_TOKEN` e `SUPABASE_SECRET_KEY` devem permanecer exclusivamente no servidor.
+- Nunca utilizar o prefixo `NEXT_PUBLIC_` nessas chaves.
+- Não realizar consultas ao banco diretamente pelos Client Components.
+- Não criar um backend separado: o próprio Next.js será responsável pelas operações de servidor.
+
+## 3. Diretrizes de trabalho com o agente de IA
+
+O agente deverá atuar como um **par de programação e tutor**, não apenas como gerador de código.
+
+As seguintes regras devem ser respeitadas durante todo o desenvolvimento:
+
+1. Implementar somente uma etapa por vez.
+2. Antes de modificar arquivos, explicar o que será feito e quais conceitos serão utilizados.
+3. Não implementar funcionalidades de etapas futuras sem autorização.
+4. Priorizar soluções simples, legíveis e compatíveis com o Next.js 16.
+5. Consultar a documentação oficial da versão instalada do Next.js.
+6. Não instalar bibliotecas desnecessárias.
+7. Não substituir funcionalidades obrigatórias por soluções improvisadas.
+8. Não ignorar erros de TypeScript, ESLint ou execução.
+9. Explicar a finalidade dos arquivos, funções, componentes e recursos utilizados.
+10. Evitar códigos excessivamente complexos ou abstrações desnecessárias.
+11. Não entregar blocos grandes de código sem explicar sua função.
+12. Ao encontrar um erro, explicar sua causa antes de apresentar a correção.
+
+### Fluxo obrigatório de cada etapa
+
+Cada etapa deverá seguir este processo:
+
+1. **Planejamento:** explicar o que será desenvolvido.
+2. **Conceitos:** apresentar os conceitos necessários para compreender a implementação.
+3. **Implementação:** desenvolver somente o escopo da etapa atual.
+4. **Explicação:** apresentar os arquivos modificados e explicar as principais decisões.
+5. **Execução:** orientar como executar e testar.
+6. **Validação:** verificar se os requisitos da etapa foram atendidos.
+7. **Aprendizado:** registrar no final deste documento o que foi aprendido.
+8. **Versionamento:** orientar a criação de um commit com mensagem adequada.
+
+O agente deverá aguardar minha confirmação antes de iniciar a próxima etapa.
+
+**Importante:** não considerar uma etapa concluída apenas porque o código foi gerado. É necessário executar, testar e compreender a implementação.
+
+---
+
+# 4. Plano de desenvolvimento
+
+## ETAPA 01 — Preparação do ambiente e criação do projeto
+
+### Objetivo
+Preparar o ambiente de desenvolvimento e criar a estrutura inicial da aplicação.
+
+### Atividades
+- Verificar as versões do Node.js e npm.
+- Criar o projeto utilizando `create-next-app`.
+- Configurar Next.js 16 com App Router e TypeScript.
+- Verificar se Cache Components está habilitado.
+- Conhecer a estrutura inicial de diretórios.
+- Identificar a finalidade dos arquivos criados automaticamente.
+- Executar o projeto localmente.
+
+### Resultado esperado
+Aplicação inicial funcionando localmente, sem erros.
+
+### Validação
+- [x] Projeto criado corretamente.
+- [x] TypeScript funcionando.
+- [x] Servidor de desenvolvimento executando.
+- [x] Estrutura inicial compreendida.
+
+---
+
+## ETAPA 02 — Estrutura visual e organização das páginas
+
+### Objetivo
+Criar a identidade visual e a estrutura básica das páginas da aplicação.
+
+### Atividades
+- Definir uma identidade visual para o GitHub Wrapped.
+- Criar a página inicial.
+- Criar a estrutura visual da capa da retrospectiva.
+- Criar os componentes reutilizáveis necessários.
+- Organizar os componentes e estilos.
+- Preparar a estrutura das telas de retrospectiva.
+
+### Funcionalidades visuais
+- Campo para informar o usuário do GitHub.
+- Botão Gerar Wrapped.
+- Seção de Wrappeds populares.
+- Capa com avatar, nome e ano.
+- Estrutura inicial do player de Stories.
+
+### Resultado esperado
+Interface inicial navegável, mesmo que ainda utilize dados fictícios.
+
+### Validação
+- [ ] Página inicial criada.
+- [ ] Componentes organizados.
+- [ ] Estilização funcionando.
+- [ ] Interface responsiva.
+
+---
+
+## ETAPA 03 — Sistema de Roteamento (Recurso 1)
+
+### Objetivo
+Implementar o sistema de rotas utilizando o App Router.
+
+### Atividades
+Criar as seguintes rotas:
+
+- `/` — Página inicial.
+- `/ranking` — Ranking de retrospectivas.
+- `/[usuario]` — Capa da retrospectiva.
+- `/[usuario]/[tela]` — Telas individuais da retrospectiva.
+- `/[usuario]/compartilhar` — Página de compartilhamento.
+
+Implementar também:
+
+- Um Route Group para organizar as páginas.
+- Uma Intercepting Route para abrir o compartilhamento em formato de modal.
+- A navegação entre as páginas.
+
+### Resultado esperado
+Todas as rotas devem funcionar de acordo com a estrutura planejada.
+
+### Validação
+- [ ] Rotas estáticas.
+- [ ] Rotas dinâmicas.
+- [ ] Route Group.
+- [ ] Intercepting Route.
+- [ ] Modal de compartilhamento.
+
+---
+
+## ETAPA 04 — Sistema de Layouts (Recurso 2)
+
+### Objetivo
+Organizar os layouts e compreender como eles funcionam no Next.js.
+
+### Atividades
+- Configurar o layout raiz.
+- Definir `metadata`.
+- Configurar fontes com `next/font`.
+- Criar o layout do player de Stories.
+- Implementar a persistência do player entre as telas.
+- Garantir que a barra de progresso não seja remontada durante a navegação entre Stories.
+
+### Resultado esperado
+Layouts organizados e player persistente durante a navegação.
+
+### Validação
+- [ ] Layout raiz.
+- [ ] Metadata.
+- [ ] Next Font.
+- [ ] Layout do player.
+- [ ] Barra de progresso persistente.
+
+---
+
+## ETAPA 05 — Sistema de Navegação (Recurso 3)
+
+### Objetivo
+Implementar a navegação entre as telas da aplicação.
+
+### Atividades
+- Utilizar `Link` para navegação entre as páginas.
+- Utilizar `useRouter` para controlar a navegação do player.
+- Implementar avanço automático entre Stories.
+- Implementar avanço por clique.
+- Implementar navegação pelas setas do teclado.
+- Implementar retorno à tela anterior.
+
+### Resultado esperado
+Player de Stories funcional e com navegação intuitiva.
+
+### Validação
+- [ ] Navegação com Link.
+- [ ] Uso de useRouter.
+- [ ] Avanço automático.
+- [ ] Navegação por teclado.
+- [ ] Navegação manual.
+
+---
+
+## ETAPA 06 — Loading e Streaming (Recurso 4)
+
+### Objetivo
+Implementar estados de carregamento e renderização progressiva.
+
+### Atividades
+- Criar `loading.tsx` nas telas da retrospectiva.
+- Implementar pelo menos dois componentes `Suspense` independentes.
+- Aplicar Suspense na Home ou no Ranking.
+- Criar estados visuais de carregamento.
+
+### Resultado esperado
+A aplicação deve apresentar estados de carregamento adequados enquanto os dados são obtidos.
+
+### Validação
+- [ ] loading.tsx implementado.
+- [ ] Primeiro Suspense implementado.
+- [ ] Segundo Suspense implementado.
+- [ ] Estados de carregamento testados.
+
+---
+
+## ETAPA 07 — Tratamento de Erros (Recurso 5)
+
+### Objetivo
+Implementar tratamento adequado para situações inesperadas.
+
+### Atividades
+- Criar `not-found.tsx` personalizado.
+- Utilizar `notFound()` quando o usuário do GitHub não existir.
+- Criar `error.tsx`.
+- Implementar botão Tentar de novo.
+- Tratar falhas na comunicação com a API do GitHub.
+- Tratar limites de requisições da API.
+
+### Resultado esperado
+A aplicação deverá apresentar mensagens adequadas para erros e situações de dados inexistentes.
+
+### Validação
+- [ ] Página 404 personalizada.
+- [ ] notFound() implementado.
+- [ ] error.tsx implementado.
+- [ ] Botão Tentar de novo.
+- [ ] Tratamento de falhas da API.
+
+---
+
+## ETAPA 08 — Server Components (Recurso 6)
+
+### Objetivo
+Compreender e aplicar a separação entre Server Components e Client Components.
+
+### Atividades
+- Manter as buscas de dados em Server Components.
+- Utilizar `'use client'` somente onde houver necessidade de interação.
+- Implementar o player como Client Component.
+- Implementar as reações como Client Component.
+- Implementar o formulário como Client Component.
+- Evitar transformar componentes inteiros em Client Components sem necessidade.
+
+### Resultado esperado
+Aplicação utilizando corretamente a arquitetura de componentes do Next.js.
+
+### Validação
+- [ ] Buscas realizadas no servidor.
+- [ ] Player interativo.
+- [ ] Reações interativas.
+- [ ] Formulário interativo.
+- [ ] Segredos não expostos ao navegador.
+
+---
+
+## ETAPA 09 — Integração e Busca de Dados (Recurso 7)
+
+### Objetivo
+Integrar a aplicação à API REST do GitHub e preparar as funções de acesso aos dados.
+
+### Atividades
+
+Criar `lib/github.ts` com funções responsáveis pelas consultas à API.
+
+Utilizar os seguintes endpoints:
+
+- `GET /users/{usuario}` — Dados do perfil, avatar, seguidores e repositórios públicos.
+- `GET /users/{usuario}/repos?per_page=100` — Repositórios, linguagens principais e estrelas.
+- `GET /users/{usuario}/events/public?per_page=100` — Atividade pública recente.
+
+Criar também:
+
+- `lib/metrics.ts` — Cálculo das métricas da retrospectiva.
+- `lib/supabase.ts` — Cliente do Supabase no servidor.
+
+### Métricas necessárias
+
+**Números do ano**
+- Quantidade de repositórios públicos.
+- Quantidade de seguidores.
+- Total de estrelas recebidas.
+
+**Linguagens**
+- Identificar as cinco linguagens mais utilizadas.
+- Considerar a linguagem principal de cada repositório.
+
+**Repositório destaque**
+- Identificar o repositório com maior quantidade de estrelas.
+- Exibir nome, descrição e link.
+
+**Ritmo**
+- Identificar o dia da semana com maior atividade.
+- Identificar a faixa de horário com maior atividade.
+- Informar que os dados representam somente os últimos 30 dias disponibilizados pela API, limitados a 300 eventos.
+
+**Resumo**
+- Reunir os principais destaques da retrospectiva.
+
+### Resultado esperado
+Dados reais do GitHub sendo consultados e transformados em métricas.
+
+### Validação
+- [ ] API do GitHub integrada.
+- [ ] Perfil consultado.
+- [ ] Repositórios consultados.
+- [ ] Eventos consultados.
+- [ ] Métricas calculadas.
+- [ ] Supabase configurado.
+- [ ] Variáveis de ambiente protegidas.
+
+---
+
+## ETAPA 10 — Sistema de Cache (Recurso 8)
+
+### Objetivo
+Implementar o sistema de cache do Next.js 16.
+
+### Atividades
+- Utilizar `'use cache'` nas funções de consulta ao GitHub.
+- Configurar `cacheLife`.
+- Utilizar `cacheTag`.
+- Implementar cache nas consultas do ranking.
+- Criar uma identificação de cache para cada Wrapped.
+- Preparar a atualização do cache quando os dados forem modificados.
+
+### Resultado esperado
+Reduzir consultas desnecessárias à API do GitHub e melhorar o desempenho da aplicação.
+
+### Validação
+- [ ] `'use cache'` implementado.
+- [ ] `cacheLife` configurado.
+- [ ] `cacheTag` implementado.
+- [ ] Cache do ranking.
+- [ ] Estratégia de atualização testada.
+
+---
+
+## ETAPA 11 — Server Actions (Recurso 9)
+
+### Objetivo
+Implementar as operações de criação e interação com as retrospectivas.
+
+### Atividades
+
+**Ação gerarWrapped**
+- Receber o nome de usuário.
+- Validar os dados recebidos.
+- Consultar a API do GitHub.
+- Calcular as métricas.
+- Salvar os dados no Supabase.
+- Redirecionar para a retrospectiva gerada.
+
+**Ação reagir**
+- Permitir reações de visitantes.
+- Implementar as opções fogo, palmas e uau.
+- Salvar as reações no banco.
+- Utilizar `useActionState`.
+- Apresentar estado de carregamento durante a operação.
+- Atualizar o cache utilizando `updateTag`.
+
+**Atualizar Wrapped**
+- Buscar novamente os dados do GitHub.
+- Recalcular as métricas.
+- Atualizar o registro no banco.
+- Atualizar o cache.
+
+### Resultado esperado
+Operações de criação, atualização e reação funcionando por meio de Server Actions.
+
+### Validação
+- [ ] gerarWrapped implementada.
+- [ ] Validação de entrada.
+- [ ] Persistência no banco.
+- [ ] reagir implementada.
+- [ ] useActionState implementado.
+- [ ] Estado pendente.
+- [ ] updateTag implementado.
+- [ ] Atualização da retrospectiva.
+
+---
+
+## ETAPA 12 — API Routes (Recurso 10)
+
+### Objetivo
+Criar endpoints próprios para disponibilizar os dados armazenados.
+
+### Atividades
+
+**GET `/api/wrapped/[usuario]`**
+- Buscar o Wrapped no banco.
+- Retornar os dados em JSON.
+- Retornar status 404 quando não existir.
+
+**POST `/api/wrapped/[usuario]/view`**
+- Identificar a retrospectiva.
+- Registrar uma visualização.
+- Incrementar o contador de visualizações.
+- Utilizar a função `increment_views` do banco para evitar condições de corrida.
+
+### Resultado esperado
+Endpoints funcionando e disponibilizando os dados corretamente.
+
+### Validação
+- [ ] GET implementado.
+- [ ] Retorno JSON.
+- [ ] Resposta 404.
+- [ ] POST implementado.
+- [ ] Registro de visualizações.
+- [ ] Contador funcionando.
+
+---
+
+## ETAPA 13 — Banco de dados e persistência
+
+### Objetivo
+Consolidar a estrutura do banco de dados no Supabase.
+
+### Estrutura necessária
+
+**Tabela `wrapped`**
+
+- `id`
+- `username`
+- `year`
+- `data`
+- `views`
+- `created_at`
+- `updated_at`
+
+Deve existir uma restrição de unicidade para a combinação de usuário e ano.
+
+**Tabela `reactions`**
+
+- `id`
+- `wrapped_id`
+- `kind`
+- `created_at`
+
+Tipos de reação permitidos:
+- fogo
+- palmas
+- uau
+
+### Atividades
+- Criar as tabelas no Supabase.
+- Configurar os relacionamentos.
+- Configurar Row Level Security (RLS).
+- Configurar políticas de leitura pública.
+- Restringir operações de escrita ao servidor.
+- Criar a função de incremento de visualizações.
+- Salvar o script final em `supabase/schema.sql`.
+
+### Resultado esperado
+Banco de dados funcionando e integrado à aplicação.
+
+### Validação
+- [ ] Tabela wrapped.
+- [ ] Tabela reactions.
+- [ ] Relacionamento entre tabelas.
+- [ ] RLS habilitado.
+- [ ] Políticas configuradas.
+- [ ] Função increment_views.
+- [ ] Script SQL versionado.
+
+---
+
+## ETAPA 14 — Implementação das funcionalidades completas
+
+### Objetivo
+Conectar todas as partes da aplicação e finalizar as funcionalidades exigidas.
+
+### Funcionalidades
+
+**Home**
+- Campo para digitar usuário.
+- Botão Gerar Wrapped.
+- Lista dos Wrappeds mais vistos.
+
+**Capa**
+- Avatar.
+- Nome do usuário.
+- Ano da retrospectiva.
+- Botão Começar.
+
+**Stories**
+
+1. Números do ano.
+2. Linguagens.
+3. Repositório destaque.
+4. Ritmo.
+5. Resumo.
+
+**Player**
+- Barra de progresso.
+- Avanço automático.
+- Navegação por clique.
+- Navegação pelo teclado.
+
+**Reações**
+- Fogo.
+- Palmas.
+- Uau.
+- Contagem das reações.
+
+**Atualização**
+- Botão para atualizar os dados.
+- Nova consulta à API.
+- Atualização no banco e no cache.
+
+**Ranking**
+- Wrappeds mais visualizados.
+- Wrappeds mais reagidos.
+
+### Resultado esperado
+Aplicação com todas as funcionalidades obrigatórias implementadas e integradas.
+
+---
+
+## ETAPA 15 — Testes e correções
+
+### Objetivo
+Verificar o funcionamento completo da aplicação.
+
+### Cenários de teste
+
+- Consultar um usuário válido do GitHub.
+- Consultar um usuário inexistente.
+- Gerar uma retrospectiva.
+- Acessar uma retrospectiva salva.
+- Navegar entre as cinco telas.
+- Testar o avanço automático.
+- Testar as setas do teclado.
+- Registrar reações.
+- Atualizar uma retrospectiva.
+- Consultar o ranking.
+- Registrar visualizações.
+- Verificar os dados persistidos no Supabase.
+- Testar o tratamento de erros.
+- Verificar o comportamento do cache.
+- Verificar se as credenciais não estão expostas.
+
+### Resultado esperado
+Aplicação funcionando sem erros que comprometam os requisitos da atividade.
+
+---
+
+## ETAPA 16 — Publicação na Vercel
+
+### Objetivo
+Disponibilizar a aplicação publicamente.
+
+### Atividades
+- Preparar o repositório público no GitHub.
+- Conectar o repositório à Vercel.
+- Configurar as variáveis de ambiente.
+- Configurar a integração com o Supabase.
+- Realizar o deploy.
+- Testar a aplicação publicada.
+- Verificar se o banco funciona no ambiente de produção.
+
+### Resultado esperado
+Aplicação publicada com URL pública e funcionamento adequado.
+
+---
+
+## ETAPA 17 — Documentação e entrega
+
+### Objetivo
+Organizar os materiais exigidos para a entrega da atividade.
+
+### README.md
+
+Deve conter:
+
+- Descrição do projeto.
+- Tecnologias utilizadas.
+- Como executar localmente.
+- Variáveis de ambiente necessárias.
+- Como configurar o banco.
+- Link da aplicação publicada.
+- Tabela relacionando os 10 recursos do Next.js aos arquivos correspondentes.
+
+### Vídeo de apresentação
+
+Produzir um vídeo narrado com:
+
+1. Primeira impressão sobre o Next.js.
+2. Pontos positivos encontrados.
+3. Pontos negativos e dificuldades.
+4. Comparação com React e outras tecnologias conhecidas.
+5. Veredito sobre quando escolheria ou não o Next.js.
+
+O vídeo deve apresentar uma avaliação crítica baseada na experiência real de desenvolvimento.
+
+### Checklist final
+
+- [ ] Repositório público no GitHub.
+- [ ] Código-fonte atualizado.
+- [ ] `PLANO.md` atualizado.
+- [ ] `supabase/schema.sql` incluído.
+- [ ] README.md completo.
+- [ ] Aplicação publicada na Vercel.
+- [ ] Vídeo publicado no YouTube.
+- [ ] Links preparados para envio no Google Classroom.
+
+---
+
+# 5. Registro de aprendizagem
+
+Ao concluir cada etapa, atualizar esta seção com um pequeno registro.
+
+O registro deve responder:
+
+- O que foi desenvolvido?
+- Qual recurso do Next.js foi utilizado?
+- Como esse recurso funciona?
+- Qual foi a principal dificuldade?
+- O que consegui compreender?
+
+| Etapa | Recurso / assunto | Aprendizado | Status |
+|---|---|---|---|
+| 01 | Preparação do ambiente | Node.js v22.23.2 e npm 12.0.2 verificados; scaffold Next.js 16.5.1 com App Router e TypeScript estrito. `app/page.tsx` define a rota inicial, `app/layout.tsx` envolve as páginas e `app/globals.css` contém os estilos globais. Cache Components está habilitado. Build, lint e servidor local (HTTP 200) validados. | Concluída |
+| 02 | Estrutura visual | A preencher | Pendente |
+| 03 | Roteamento | A preencher | Pendente |
+| 04 | Layouts | A preencher | Pendente |
+| 05 | Navegação | A preencher | Pendente |
+| 06 | Loading e Streaming | A preencher | Pendente |
+| 07 | Tratamento de erros | A preencher | Pendente |
+| 08 | Server Components | A preencher | Pendente |
+| 09 | Busca de dados | A preencher | Pendente |
+| 10 | Cache | A preencher | Pendente |
+| 11 | Server Actions | A preencher | Pendente |
+| 12 | API Routes | A preencher | Pendente |
+| 13 | Banco de dados | A preencher | Pendente |
+| 14 | Integração das funcionalidades | A preencher | Pendente |
+| 15 | Testes | A preencher | Pendente |
+| 16 | Deploy | A preencher | Pendente |
+| 17 | Documentação e entrega | A preencher | Pendente |
+
+# 6. Instrução inicial para o agente de IA
+
+Antes de começar a desenvolver, leia integralmente o enunciado original da atividade e este arquivo `PLANO.md`.
+
+Sua primeira tarefa NÃO é escrever código.
+
+Você deverá:
+
+1. Analisar os requisitos da atividade.
+2. Analisar este plano de desenvolvimento.
+3. Verificar se existe alguma inconsistência ou requisito obrigatório não contemplado.
+4. Apresentar a organização inicial do projeto.
+5. Explicar como será conduzido o desenvolvimento.
+6. Identificar as decisões técnicas que precisam ser tomadas antes da implementação.
+
+Não comece a próxima etapa sem minha autorização.
+
+Durante todo o projeto, siga o princípio:
+
+**Primeiro compreender, depois implementar, testar e somente então avançar.**
+
+O objetivo não é apenas entregar uma aplicação funcionando, mas desenvolver a capacidade de compreender e explicar o código produzido.
