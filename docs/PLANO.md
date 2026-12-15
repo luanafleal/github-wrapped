@@ -122,10 +122,10 @@ Criar a identidade visual e a estrutura básica das páginas da aplicação.
 Interface inicial navegável, mesmo que ainda utilize dados fictícios.
 
 ### Validação
-- [ ] Página inicial criada.
-- [ ] Componentes organizados.
-- [ ] Estilização funcionando.
-- [ ] Interface responsiva.
+- [x] Página inicial criada.
+- [x] Componentes organizados.
+- [x] Estilização funcionando.
+- [x] Interface responsiva.
 
 ---
 
@@ -650,7 +650,7 @@ O registro deve responder:
 | Etapa | Recurso / assunto | Aprendizado | Status |
 |---|---|---|---|
 | 01 | Preparação do ambiente | Node.js v22.23.2 e npm 12.0.2 verificados; scaffold Next.js 16.5.1 com App Router e TypeScript estrito. `app/page.tsx` define a rota inicial, `app/layout.tsx` envolve as páginas e `app/globals.css` contém os estilos globais. Cache Components está habilitado. Build, lint e servidor local (HTTP 200) validados. | Concluída |
-| 02 | Estrutura visual | A preencher | Pendente |
+| 02 | Estrutura visual | Home com identidade visual própria, formulário com feedback local, três Wrappeds populares fictícios, capa e preview de Story implementados em componentes organizados. A home permanece Server Component; o formulário usa Client Component e estado local. Estilos globais com tokens e media queries. O overflow causado por brilhos decorativos foi identificado e corrigido; interface conferida em 320, 390, 768 e 1440 px, sem overflow horizontal. Lint, build, TypeScript e servidor local validados. Compreendi a separação entre composição estática e interação localizada, além de como efeitos visuais podem afetar a largura do documento. | Concluída |
 | 03 | Roteamento | A preencher | Pendente |
 | 04 | Layouts | A preencher | Pendente |
 | 05 | Navegação | A preencher | Pendente |
