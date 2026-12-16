@@ -192,11 +192,19 @@ Organizar os layouts e compreender como eles funcionam no Next.js.
 Layouts organizados e player persistente durante a navegação.
 
 ### Validação
-- [ ] Layout raiz.
-- [ ] Metadata.
-- [ ] Next Font.
-- [ ] Layout do player.
-- [ ] Barra de progresso persistente.
+- [x] Layout raiz.
+- [x] Metadata.
+- [x] Next Font.
+- [x] Layout do player.
+- [x] Barra de progresso persistente.
+
+### Registro da implementação
+
+- O layout raiz mantém as fontes Geist/Geist Mono com `next/font`, define `lang="pt-BR"` e organiza `Metadata` com título padrão e template.
+- O shell compartilhado fica no layout de `[usuario]`, ancestral comum às telas. Um Client Component usa `useSelectedLayoutSegment` para exibi-lo apenas nas rotas de Stories; o modal continua no slot paralelo.
+- A primeira validação mostrou que o layout dentro do segmento dinâmico `[tela]` criava uma instância por valor de rota sob Cache Components. A barra foi movida ao shell comum: `useParams` atualiza a tela ativa sem trocar o nó DOM.
+- O layout de `[tela]` envolve o conteúdo de cada história; a página continua responsável por validar os parâmetros e renderizar o `StoryPlayer`. `Suspense` protege a navegação e o progresso nos pontos que dependem de URL.
+- `npm run lint`, `npx tsc --noEmit` e `npm run build` passaram. No navegador, percorri as telas 1–5 e confirmei o mesmo nó da barra, uma instância visível e 1–5 segmentos ativos. Capa, modal/página de compartilhamento e preview da Home foram conferidos; viewports 1440, 390 e 320 px não tiveram overflow horizontal.
 
 ---
 
@@ -666,7 +674,7 @@ O registro deve responder:
 | 01 | Preparação do ambiente | Node.js v22.23.2 e npm 12.0.2 verificados; scaffold Next.js 16.5.1 com App Router e TypeScript estrito. `app/page.tsx` define a rota inicial, `app/layout.tsx` envolve as páginas e `app/globals.css` contém os estilos globais. Cache Components está habilitado. Build, lint e servidor local (HTTP 200) validados. | Concluída |
 | 02 | Estrutura visual | Home com identidade visual própria, formulário com feedback local, três Wrappeds populares fictícios, capa e preview de Story implementados em componentes organizados. A home permanece Server Component; o formulário usa Client Component e estado local. Estilos globais com tokens e media queries. O overflow causado por brilhos decorativos foi identificado e corrigido; interface conferida em 320, 390, 768 e 1440 px, sem overflow horizontal. Lint, build, TypeScript e servidor local validados. Compreendi a separação entre composição estática e interação localizada, além de como efeitos visuais podem afetar a largura do documento. | Concluída |
 | 03 | Roteamento | Route Groups organizaram `/` e `/ranking` sem alterar URLs; segmentos dinâmicos renderizaram capa e telas; `generateStaticParams` pré-prerenderizou mocks conhecidos; `params` foi recebido como Promise no Next.js 16; `(.)compartilhar` e `@modal` separaram modal interceptado de página completa; `Link` e `useRouter` conectaram navegação, formulário e fechamento. | Concluída |
-| 04 | Layouts | A preencher | Pendente |
+| 04 | Layouts | Configurei metadata e Geist/Geist Mono no layout raiz. O shell persistente fica no layout comum de `[usuario]`; `useSelectedLayoutSegment` o limita às rotas de Stories e `StoryProgress` usa `useParams` para atualizar a etapa. A validação revelou que o layout dentro de `[tela]` ganhava uma instância por rota com Cache Components, então movi a persistência ao ancestral comum. `Suspense` protege os dados de URL, e a Home mantém um indicador estático no preview. Navegação 1–5 confirmou o mesmo nó DOM e segmentos ativos; capa/compartilhamento, viewports 1440/390/320 px, lint, TypeScript e build passaram. | Concluída |
 | 05 | Navegação | A preencher | Pendente |
 | 06 | Loading e Streaming | A preencher | Pendente |
 | 07 | Tratamento de erros | A preencher | Pendente |

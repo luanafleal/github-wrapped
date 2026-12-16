@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { featuredWrapped, type MockWrapped } from "@/lib/mock-data";
 
 type StoryPlayerProps = {
@@ -6,6 +7,7 @@ type StoryPlayerProps = {
   screen?: number;
   previousPath?: string;
   nextPath?: string;
+  progressIndicator?: ReactNode;
 };
 
 export function StoryPlayer({
@@ -13,6 +15,7 @@ export function StoryPlayer({
   screen = 1,
   previousPath,
   nextPath,
+  progressIndicator,
 }: StoryPlayerProps) {
   const stories = [
     {
@@ -55,18 +58,7 @@ export function StoryPlayer({
         className="story-screen"
       >
         <div aria-hidden="true" className="story-glow" />
-        <div
-          aria-label={`História ${screen} de 5`}
-          className="story-progress"
-          role="img"
-        >
-          {stories.map((_, index) => (
-            <span
-              className={`progress-segment${index + 1 <= screen ? " progress-segment--active" : ""}`}
-              key={index}
-            />
-          ))}
-        </div>
+        {progressIndicator}
         <div className="story-user">
           <span className="avatar story-avatar">{wrapped.initials}</span>
           <span>@{wrapped.username}</span>
@@ -139,6 +131,19 @@ export function StoryPlayer({
         <span aria-hidden="true" className="player-caption-dot" />
         PREVIEW DO STORY
       </p>
+    </div>
+  );
+}
+
+export function StoryPreviewProgress() {
+  return (
+    <div aria-label="História 1 de 5" className="story-progress" role="img">
+      {Array.from({ length: 5 }, (_, index) => (
+        <span
+          className={`progress-segment${index === 0 ? " progress-segment--active" : ""}`}
+          key={index}
+        />
+      ))}
     </div>
   );
 }

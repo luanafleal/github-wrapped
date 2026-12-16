@@ -1136,8 +1136,21 @@ input:focus-visible {
 }
 
 .story-route-player {
+  position: relative;
   width: min(100%, 320px);
   margin: 10px auto 0;
+}
+
+.story-route-content {
+  min-width: 0;
+}
+
+.story-route-player > .story-progress {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  left: 13px;
+  z-index: 2;
 }
 
 .not-found-page {

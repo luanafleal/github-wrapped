@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { GithubUserForm } from "@/components/home/github-user-form";
 import { PopularWrappeds } from "@/components/home/popular-wrappeds";
-import { StoryPlayer } from "@/components/wrapped/story-player";
+import {
+  StoryPlayer,
+  StoryPreviewProgress,
+} from "@/components/wrapped/story-player";
 import { WrappedCover } from "@/components/wrapped/wrapped-cover";
 
 export default function HomePage() {
@@ -65,7 +68,7 @@ export default function HomePage() {
             </div>
             <div className="showcase">
               <WrappedCover />
-              <StoryPlayer />
+              <StoryPlayer progressIndicator={<StoryPreviewProgress />} />
             </div>
             <p className="stage-caption">
               <span aria-hidden="true" className="caption-arrow">

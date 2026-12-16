@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { StoryPlayer } from "@/components/wrapped/story-player";
 import {
@@ -44,20 +43,12 @@ async function StoryContent({
       : getStoryPath(wrapped.username, screen + 1);
 
   return (
-    <main className="story-route-page">
-      <nav aria-label="Navegação do Wrapped" className="story-route-nav">
-        <Link href={getWrappedPath(wrapped.username)}>← Capa</Link>
-        <span>Dados fictícios · Tela {screen} de 5</span>
-      </nav>
-      <div className="story-route-player">
-        <StoryPlayer
-          wrapped={wrapped}
-          screen={screen}
-          previousPath={previousPath}
-          nextPath={nextPath}
-        />
-      </div>
-    </main>
+    <StoryPlayer
+      wrapped={wrapped}
+      screen={screen}
+      previousPath={previousPath}
+      nextPath={nextPath}
+    />
   );
 }
 
@@ -67,7 +58,7 @@ export default function StoryPage({
   params: Promise<{ usuario: string; tela: string }>;
 }) {
   return (
-    <Suspense fallback={<main className="story-route-page">Carregando história...</main>}>
+    <Suspense fallback={<p>Carregando história...</p>}>
       <StoryContent params={params} />
     </Suspense>
   );

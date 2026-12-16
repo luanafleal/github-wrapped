@@ -13,7 +13,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "GitHub Wrapped — seu ano em código",
+  title: {
+    default: "GitHub Wrapped",
+    template: "%s | GitHub Wrapped",
+  },
   description:
     "Uma retrospectiva visual das ideias, commits e histórias que você criou no GitHub.",
 };

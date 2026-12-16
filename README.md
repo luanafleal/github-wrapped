@@ -30,7 +30,7 @@ Para testar o compartilhamento:
 | Recurso | Nome no plano | Arquivos |
 | --- | --- | --- |
 | 1 | Sistema de Roteamento | Rotas estáticas: `app/(main)/page.tsx`, `app/(main)/ranking/page.tsx`. Rotas dinâmicas: `app/(wrapped)/[usuario]/page.tsx`, `app/(wrapped)/[usuario]/[tela]/page.tsx`, `app/(wrapped)/[usuario]/compartilhar/page.tsx`. Route Groups: pastas `(main)` e `(wrapped)`. Intercepting Route: `app/(wrapped)/[usuario]/@modal/(.)compartilhar/page.tsx`. Parallel Route e slot: `app/(wrapped)/[usuario]/@modal/default.tsx`, `app/(wrapped)/[usuario]/layout.tsx`. Dados e navegação: `lib/mock-data.ts`, `lib/routes.ts`, `components/home/github-user-form.tsx`, `components/home/popular-wrapped-card.tsx`, `components/ui/modal.tsx`, `components/wrapped/share-dialog.tsx`. |
-| 2 | Sistema de Layouts | A preencher na Etapa 04. |
+| 2 | Sistema de Layouts | Layout raiz e metadata: `app/layout.tsx`. Shell compartilhado e modal: `app/(wrapped)/[usuario]/layout.tsx`, com `components/wrapped/story-route-shell.tsx` selecionando as rotas de Stories via `useSelectedLayoutSegment`. Conteúdo e layout da tela: `app/(wrapped)/[usuario]/[tela]/layout.tsx` e `app/(wrapped)/[usuario]/[tela]/page.tsx`. Progresso persistente com `useParams` e `Suspense`: `components/wrapped/story-progress.tsx`. Preview estático: `components/wrapped/story-player.tsx` e `app/(main)/page.tsx`. Estilos: `app/globals.css`. O shell fica no ancestral comum para persistir mesmo quando muda o valor dinâmico de `[tela]`. |
 | 3 | Sistema de Navegação | A preencher na Etapa 05. |
 | 4 | Loading e Streaming | A preencher na Etapa 06. |
 | 5 | Tratamento de Erros | A preencher na Etapa 07. |
