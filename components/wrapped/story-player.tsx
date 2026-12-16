@@ -1,6 +1,25 @@
+"use client";
+
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { featuredWrapped, type MockWrapped } from "@/lib/mock-data";
+import { getStoryPath } from "@/lib/routes";
+
+const STORY_DURATION_MS = 8_000;
+
+function isEditableTarget(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) {
+    return false;
+  }
+
+  return (
+    target.isContentEditable ||
+    target.closest(
+      "input, textarea, select, [contenteditable]:not([contenteditable='false']), [role='textbox'], [role='searchbox'], [role='combobox'], [role='spinbutton'], [role='slider']",
+    ) !== null
+  );
+}
 
 type StoryPlayerProps = {
   wrapped?: MockWrapped;
@@ -17,6 +36,84 @@ export function StoryPlayer({
   nextPath,
   progressIndicator,
 }: StoryPlayerProps) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const timerRef = useRef<number | null>(null);
+  const navigationStartedRef = useRef(false);
+  const storyPath = getStoryPath(wrapped.username, screen);
+  const isActiveStory = pathname === storyPath;
+
+  useEffect(() => {
+    if (!isActiveStory || !previousPath || !nextPath) {
+      return;
+    }
+
+    const previousDestination = previousPath;
+    const nextDestination = nextPath;
+    navigationStartedRef.current = false;
+
+    function clearTimer() {
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
+        timerRef.current = null;
+      }
+    }
+
+    function navigate(path: string) {
+      if (navigationStartedRef.current) {
+        return;
+      }
+
+      navigationStartedRef.current = true;
+      clearTimer();
+      router.push(path);
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (
+        event.altKey ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        isEditableTarget(event.target)
+      ) {
+        return;
+      }
+
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        navigate(previousDestination);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        navigate(nextDestination);
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    timerRef.current = window.setTimeout(() => {
+      timerRef.current = null;
+      navigate(nextDestination);
+    }, STORY_DURATION_MS);
+
+    return () => {
+      clearTimer();
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isActiveStory, nextPath, previousPath, router, screen]);
+
+  function prepareLinkNavigation(event: { preventDefault: () => void }) {
+    if (navigationStartedRef.current) {
+      event.preventDefault();
+      return;
+    }
+
+    navigationStartedRef.current = true;
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+  }
+
   const stories = [
     {
       kicker: "SEU ANO EM NÚMEROS",
@@ -95,6 +192,7 @@ export function StoryPlayer({
             aria-label="Voltar história"
             className="story-control story-control--previous"
             href={previousPath}
+            onNavigate={prepareLinkNavigation}
           >
             ‹
           </Link>
@@ -113,6 +211,7 @@ export function StoryPlayer({
             aria-label={screen === 5 ? "Abrir compartilhamento" : "Avançar história"}
             className="story-control story-control--next"
             href={nextPath}
+            onNavigate={prepareLinkNavigation}
           >
             ›
           </Link>

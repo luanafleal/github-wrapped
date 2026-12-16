@@ -225,11 +225,21 @@ Implementar a navegação entre as telas da aplicação.
 Player de Stories funcional e com navegação intuitiva.
 
 ### Validação
-- [ ] Navegação com Link.
-- [ ] Uso de useRouter.
-- [ ] Avanço automático.
-- [ ] Navegação por teclado.
-- [ ] Navegação manual.
+- [x] Navegação com Link.
+- [x] Uso de useRouter.
+- [x] Avanço automático.
+- [x] Navegação por teclado.
+- [x] Navegação manual.
+
+### Registro da implementação
+
+- Os links laterais continuam usando `Link` com destinos calculados na página por `lib/routes.ts`; a tela 1 retorna à capa e a tela 5 segue para o compartilhamento.
+- `useRouter` controla o avanço automático após 8 segundos e a navegação por `ArrowLeft` e `ArrowRight`. O timer e o listener são criados no `useEffect` e limpos no cleanup ao mudar de tela ou desmontar o player.
+- A navegação manual cancela o timer vigente; uma proteção impede que timer, link ou teclado iniciem navegações concorrentes. Teclas modificadas e campos editáveis são ignorados; o player também não captura teclado enquanto o modal de compartilhamento está aberto.
+- A URL permanece como fonte da tela atual. `StoryProgress` continua no shell persistente e sincronizado por `useParams`; a preview da Home não inicia timer.
+- A principal dificuldade foi coordenar o timer com transições manuais e o modal sem duplicar navegação ou listener. A comparação da rota atual, a limpeza do efeito e o cancelamento explícito do timer mantêm uma única navegação ativa por tela.
+- Foi compreendida a diferença entre navegação declarativa com `Link` e navegação imperativa com `useRouter`, assim como o papel do cleanup para controlar recursos associados ao ciclo de vida da rota.
+- Lint, build e verificações no navegador passaram. Links, teclado, timer, URL, progresso e viewports desktop/mobile foram conferidos.
 
 ---
 
