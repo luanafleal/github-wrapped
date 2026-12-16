@@ -1,8 +1,15 @@
-import { featuredWrapped } from "@/lib/mock-data";
+import { featuredWrapped, type MockWrapped } from "@/lib/mock-data";
 
-export function WrappedCover() {
+type WrappedCoverProps = {
+  wrapped?: MockWrapped;
+};
+
+export function WrappedCover({ wrapped = featuredWrapped }: WrappedCoverProps) {
   return (
-    <article aria-label="Capa fictícia do Wrapped de Lina Costa" className="cover-card">
+    <article
+      aria-label={`Capa fictícia do Wrapped de ${wrapped.displayName}`}
+      className="cover-card"
+    >
       <div className="cover-orbit cover-orbit--one" aria-hidden="true" />
       <div className="cover-orbit cover-orbit--two" aria-hidden="true" />
       <div className="cover-topline">
@@ -13,17 +20,17 @@ export function WrappedCover() {
         <span>WRAPPED</span>
       </div>
       <div className="cover-profile">
-        <span className="avatar cover-avatar">{featuredWrapped.initials}</span>
-        <span className="cover-username">@{featuredWrapped.username}</span>
-        <span className="cover-display-name">{featuredWrapped.displayName}</span>
+        <span className="avatar cover-avatar">{wrapped.initials}</span>
+        <span className="cover-username">@{wrapped.username}</span>
+        <span className="cover-display-name">{wrapped.displayName}</span>
       </div>
-      <div className="cover-year">{featuredWrapped.year}</div>
+      <div className="cover-year">{wrapped.year}</div>
       <div className="cover-title">
         <span>SEU ANO EM</span>
         <strong>código.</strong>
       </div>
       <div aria-hidden="true" className="contribution-mosaic">
-        {featuredWrapped.activity.map((level, index) => (
+        {wrapped.activity.map((level, index) => (
           <span
             className={`heat-cell heat-cell--${level}`}
             key={`${level}-${index}`}

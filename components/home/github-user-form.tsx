@@ -1,11 +1,14 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
+import { getWrappedPath } from "@/lib/routes";
 
 export function GithubUserForm() {
   const [username, setUsername] = useState("");
   const [feedback, setFeedback] = useState("");
   const [hasError, setHasError] = useState(false);
+  const router = useRouter();
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -18,9 +21,8 @@ export function GithubUserForm() {
     }
 
     setHasError(false);
-    setFeedback(
-      "Esta é uma prévia visual — a geração do Wrapped chega em uma próxima etapa.",
-    );
+    setFeedback("");
+    router.push(getWrappedPath(trimmedUsername));
   }
 
   return (

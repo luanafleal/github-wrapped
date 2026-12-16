@@ -153,11 +153,25 @@ Implementar também:
 Todas as rotas devem funcionar de acordo com a estrutura planejada.
 
 ### Validação
-- [ ] Rotas estáticas.
-- [ ] Rotas dinâmicas.
-- [ ] Route Group.
-- [ ] Intercepting Route.
-- [ ] Modal de compartilhamento.
+- [x] Rotas estáticas.
+- [x] Rotas dinâmicas.
+- [x] Route Group.
+- [x] Intercepting Route.
+- [x] Modal de compartilhamento.
+
+### Registro da implementação
+
+- Criadas as rotas estáticas `/` em `app/(main)/page.tsx` e `/ranking` em `app/(main)/ranking/page.tsx`.
+- Criada a rota dinâmica da capa em `app/(wrapped)/[usuario]/page.tsx` e das histórias em `app/(wrapped)/[usuario]/[tela]/page.tsx`.
+- Criada a página completa de compartilhamento em `app/(wrapped)/[usuario]/compartilhar/page.tsx`.
+- Criado o Route Group `(main)` para páginas públicas e `(wrapped)` para a retrospectiva.
+- Criado o slot `@modal` em `app/(wrapped)/[usuario]/layout.tsx`, com fallback `null` em `@modal/default.tsx`.
+- Criada a Intercepting Route `(.)compartilhar` para apresentar o compartilhamento como modal.
+- `params` foram tratados como Promise nas páginas Server Component do Next.js 16.
+- `generateStaticParams` foi usado para os usuários mocks conhecidos.
+- `Link` foi usado em navegação declarativa e `useRouter` no formulário e no fechamento do modal.
+- Dados mocks centralizados em `lib/mock-data.ts`; usuários desconhecidos recebem dados neutros de demonstração.
+- Arquivos principais envolvidos: páginas em `app/(main)` e `app/(wrapped)`, `components/ui/modal.tsx`, `components/wrapped/share-dialog.tsx`, `lib/mock-data.ts`, `lib/routes.ts`, `README.md` e `app/globals.css`.
 
 ---
 
@@ -651,7 +665,7 @@ O registro deve responder:
 |---|---|---|---|
 | 01 | Preparação do ambiente | Node.js v22.23.2 e npm 12.0.2 verificados; scaffold Next.js 16.5.1 com App Router e TypeScript estrito. `app/page.tsx` define a rota inicial, `app/layout.tsx` envolve as páginas e `app/globals.css` contém os estilos globais. Cache Components está habilitado. Build, lint e servidor local (HTTP 200) validados. | Concluída |
 | 02 | Estrutura visual | Home com identidade visual própria, formulário com feedback local, três Wrappeds populares fictícios, capa e preview de Story implementados em componentes organizados. A home permanece Server Component; o formulário usa Client Component e estado local. Estilos globais com tokens e media queries. O overflow causado por brilhos decorativos foi identificado e corrigido; interface conferida em 320, 390, 768 e 1440 px, sem overflow horizontal. Lint, build, TypeScript e servidor local validados. Compreendi a separação entre composição estática e interação localizada, além de como efeitos visuais podem afetar a largura do documento. | Concluída |
-| 03 | Roteamento | A preencher | Pendente |
+| 03 | Roteamento | Route Groups organizaram `/` e `/ranking` sem alterar URLs; segmentos dinâmicos renderizaram capa e telas; `generateStaticParams` pré-prerenderizou mocks conhecidos; `params` foi recebido como Promise no Next.js 16; `(.)compartilhar` e `@modal` separaram modal interceptado de página completa; `Link` e `useRouter` conectaram navegação, formulário e fechamento. | Concluída |
 | 04 | Layouts | A preencher | Pendente |
 | 05 | Navegação | A preencher | Pendente |
 | 06 | Loading e Streaming | A preencher | Pendente |

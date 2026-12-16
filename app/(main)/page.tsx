@@ -1,13 +1,14 @@
+import Link from "next/link";
 import { GithubUserForm } from "@/components/home/github-user-form";
 import { PopularWrappeds } from "@/components/home/popular-wrappeds";
 import { StoryPlayer } from "@/components/wrapped/story-player";
 import { WrappedCover } from "@/components/wrapped/wrapped-cover";
 
-export default function Home() {
+export default function HomePage() {
   return (
     <div className="site-shell" id="inicio">
       <header className="topbar">
-        <a aria-label="GitHub Wrapped, início" className="brand" href="#inicio">
+        <Link aria-label="GitHub Wrapped, início" className="brand" href="/">
           <span aria-hidden="true" className="brand-mark">
             <span />
             <span />
@@ -17,7 +18,7 @@ export default function Home() {
           <span className="brand-name">
             github<span>wrapped</span>
           </span>
-        </a>
+        </Link>
         <div className="topbar-note">
           <span aria-hidden="true" className="live-dot" />
           SUA TEMPORADA DE CÓDIGO, EM HISTÓRIAS

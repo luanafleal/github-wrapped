@@ -1,44 +1,86 @@
-import { featuredWrapped } from "@/lib/mock-data";
+import Link from "next/link";
+import { featuredWrapped, type MockWrapped } from "@/lib/mock-data";
 
-export function StoryPlayer() {
+type StoryPlayerProps = {
+  wrapped?: MockWrapped;
+  screen?: number;
+  previousPath?: string;
+  nextPath?: string;
+};
+
+export function StoryPlayer({
+  wrapped = featuredWrapped,
+  screen = 1,
+  previousPath,
+  nextPath,
+}: StoryPlayerProps) {
+  const stories = [
+    {
+      kicker: "SEU ANO EM NÚMEROS",
+      title: "Você fez acontecer.",
+      value: wrapped.contributions.toLocaleString("pt-BR"),
+      label: "contribuições e contando",
+    },
+    {
+      kicker: "REPOSITÓRIOS",
+      title: "Você criou espaços.",
+      value: wrapped.repositories.toLocaleString("pt-BR"),
+      label: "repositórios no seu ano",
+    },
+    {
+      kicker: "LINGUAGENS",
+      title: "Sua linguagem falou.",
+      value: "TypeScript",
+      label: "linguagem em destaque",
+    },
+    {
+      kicker: "CONSISTÊNCIA",
+      title: "Você voltou.",
+      value: "48",
+      label: "dias ativos na demonstração",
+    },
+    {
+      kicker: "ENCERRAMENTO",
+      title: "Seu ano virou história.",
+      value: "2026",
+      label: "pronta para compartilhar",
+    },
+  ];
+  const story = stories[screen - 1] ?? stories[0];
+
   return (
     <div className="story-player">
       <article
-        aria-label="Prévia fictícia de uma tela do Wrapped de Lina Costa"
+        aria-label={`Tela ${screen} de 5 do Wrapped de ${wrapped.displayName}`}
         className="story-screen"
       >
         <div aria-hidden="true" className="story-glow" />
         <div
-          aria-label="História 1 de 5"
+          aria-label={`História ${screen} de 5`}
           className="story-progress"
           role="img"
         >
-          <span className="progress-segment progress-segment--active" />
-          <span className="progress-segment" />
-          <span className="progress-segment" />
-          <span className="progress-segment" />
-          <span className="progress-segment" />
+          {stories.map((_, index) => (
+            <span
+              className={`progress-segment${index + 1 <= screen ? " progress-segment--active" : ""}`}
+              key={index}
+            />
+          ))}
         </div>
         <div className="story-user">
-          <span className="avatar story-avatar">{featuredWrapped.initials}</span>
-          <span>@{featuredWrapped.username}</span>
-          <span className="story-year">{featuredWrapped.year}</span>
+          <span className="avatar story-avatar">{wrapped.initials}</span>
+          <span>@{wrapped.username}</span>
+          <span className="story-year">{wrapped.year}</span>
         </div>
         <div className="story-content">
-          <p className="story-kicker">SEU ANO EM NÚMEROS</p>
-          <h2>
-            Você fez
-            <br />
-            acontecer.
-          </h2>
+          <p className="story-kicker">{story.kicker}</p>
+          <h2>{story.title}</h2>
           <div className="story-stat">
-            <span className="stat-number">
-              {featuredWrapped.contributions.toLocaleString("pt-BR")}
-            </span>
-            <span className="stat-label">contribuições e contando</span>
+            <span className="stat-number">{story.value}</span>
+            <span className="stat-label">{story.label}</span>
           </div>
           <div aria-hidden="true" className="story-chart">
-            {featuredWrapped.weeklyActivity.map((height, index) => (
+            {wrapped.weeklyActivity.map((height, index) => (
               <span
                 className={`story-bar${index === 5 ? " story-bar--highlight" : ""}`}
                 key={`${height}-${index}`}
@@ -54,24 +96,44 @@ export function StoryPlayer() {
         </div>
         <div className="story-bottom">
           <span>UM COMMIT DE CADA VEZ ✳</span>
-          <span>01 / 05</span>
+          <span>{String(screen).padStart(2, "0")} / 05</span>
         </div>
-        <button
-          aria-label="Voltar história (prévia estática)"
-          className="story-control story-control--previous"
-          disabled
-          type="button"
-        >
-          ‹
-        </button>
-        <button
-          aria-label="Avançar história (prévia estática)"
-          className="story-control story-control--next"
-          disabled
-          type="button"
-        >
-          ›
-        </button>
+        {previousPath ? (
+          <Link
+            aria-label="Voltar história"
+            className="story-control story-control--previous"
+            href={previousPath}
+          >
+            ‹
+          </Link>
+        ) : (
+          <button
+            aria-label="Voltar história (prévia estática)"
+            className="story-control story-control--previous"
+            disabled
+            type="button"
+          >
+            ‹
+          </button>
+        )}
+        {nextPath ? (
+          <Link
+            aria-label={screen === 5 ? "Abrir compartilhamento" : "Avançar história"}
+            className="story-control story-control--next"
+            href={nextPath}
+          >
+            ›
+          </Link>
+        ) : (
+          <button
+            aria-label="Avançar história (prévia estática)"
+            className="story-control story-control--next"
+            disabled
+            type="button"
+          >
+            ›
+          </button>
+        )}
       </article>
       <p className="player-caption">
         <span aria-hidden="true" className="player-caption-dot" />

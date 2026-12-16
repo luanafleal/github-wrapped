@@ -8,12 +8,19 @@ export type PopularWrapped = {
   accent: "lime" | "violet" | "blue";
 };
 
-export const featuredWrapped = {
+export type MockWrapped = PopularWrapped & {
+  activity: number[];
+  weeklyActivity: number[];
+};
+
+export const featuredWrapped: MockWrapped = {
   username: "lina.codes",
   displayName: "Lina Costa",
   initials: "LC",
   year: 2026,
+  repositories: 38,
   contributions: 1284,
+  accent: "lime",
   activity: [
     0, 1, 2, 0, 1, 3, 0, 2, 1, 0, 3, 2, 1, 0, 2, 3, 1, 0, 1, 2, 3, 0, 1, 2,
     0, 3, 2, 1, 0, 2, 1, 3, 0, 1, 2, 3, 1, 0, 2, 1, 3, 0, 2, 1, 0, 3, 2, 1,
@@ -50,3 +57,68 @@ export const popularWrappeds: PopularWrapped[] = [
     accent: "blue",
   },
 ];
+
+export const knownWrappedUsernames = [
+  featuredWrapped.username,
+  ...popularWrappeds.map((wrapped) => wrapped.username),
+] as const;
+
+export function normalizeUsername(username: string): string {
+  return username.trim().replace(/^@/, "").toLowerCase();
+}
+
+export function isKnownUsername(username: string): boolean {
+  const normalized = normalizeUsername(username);
+  return knownWrappedUsernames.some(
+    (knownUsername) => knownUsername.toLowerCase() === normalized,
+  );
+}
+
+function createDemoActivity(seed: number): number[] {
+  return Array.from({ length: 48 }, (_, index) => (index + seed) % 4);
+}
+
+export function getWrappedByUsername(username: string): MockWrapped {
+  const normalized = normalizeUsername(username);
+  if (normalized === featuredWrapped.username) {
+    return featuredWrapped;
+  }
+
+  const popularWrapped = popularWrappeds.find(
+    (wrapped) => wrapped.username.toLowerCase() === normalized,
+  );
+
+  if (popularWrapped) {
+    return {
+      ...popularWrapped,
+      activity: createDemoActivity(popularWrapped.contributions % 4),
+      weeklyActivity: [
+        42, 58, 50, 72, 64, 88, 67, 79, 55, 69, 84, 73, 61, 81, 66, 92,
+      ],
+    };
+  }
+
+  const fallbackName = normalized || "usuario-demonstracao";
+  const initials = fallbackName
+    .split(/[.\-_]/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join("") || "UD";
+
+  return {
+    username: fallbackName,
+    displayName: "Usuário em demonstração",
+    initials,
+    year: 2026,
+    repositories: 12,
+    contributions: 864,
+    accent: "lime",
+    activity: createDemoActivity(2),
+    weeklyActivity: [32, 44, 38, 56, 48, 72, 58, 66, 42, 60, 76, 69, 52, 74, 63, 82],
+  };
+}
+
+export function getStoryData(username: string): MockWrapped {
+  return getWrappedByUsername(username);
+}

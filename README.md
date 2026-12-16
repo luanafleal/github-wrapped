@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Este projeto é uma aplicação Next.js 16 desenvolvida com App Router, TypeScript e Tailwind CSS.
+Nesta etapa, as rotas utilizam dados mockados; não há integração real com a API do GitHub.
 
-## Getting Started
-
-First, run the development server:
+## Executar
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Testar as rotas da Etapa 03
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `/`: página inicial.
+- `/ranking`: ranking fictício.
+- `/<usuario>`: capa dinâmica, por exemplo `/lina.codes`.
+- `/<usuario>/<tela>`: histórias de `1` a `5`, por exemplo `/lina.codes/1`.
+- `/lina.codes/99`: tela inválida; deve renderizar o estado 404.
 
-## Learn More
+Para testar o compartilhamento:
 
-To learn more about Next.js, take a look at the following resources:
+1. Clique em Compartilhar durante a navegação pela capa ou pelas histórias.
+2. Confirme que o modal aparece sobre o conteúdo atual e que a URL continua como `/<usuario>/compartilhar`.
+3. Feche o modal pelo botão, pela tecla Escape ou pelo clique fora.
+4. Abra `http://localhost:3000/lina.codes/compartilhar` diretamente ou atualize essa página.
+5. Confirme que o compartilhamento aparece como página completa com link de retorno à capa.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Recursos do plano
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Recurso | Nome no plano | Arquivos |
+| --- | --- | --- |
+| 1 | Sistema de Roteamento | Rotas estáticas: `app/(main)/page.tsx`, `app/(main)/ranking/page.tsx`. Rotas dinâmicas: `app/(wrapped)/[usuario]/page.tsx`, `app/(wrapped)/[usuario]/[tela]/page.tsx`, `app/(wrapped)/[usuario]/compartilhar/page.tsx`. Route Groups: pastas `(main)` e `(wrapped)`. Intercepting Route: `app/(wrapped)/[usuario]/@modal/(.)compartilhar/page.tsx`. Parallel Route e slot: `app/(wrapped)/[usuario]/@modal/default.tsx`, `app/(wrapped)/[usuario]/layout.tsx`. Dados e navegação: `lib/mock-data.ts`, `lib/routes.ts`, `components/home/github-user-form.tsx`, `components/home/popular-wrapped-card.tsx`, `components/ui/modal.tsx`, `components/wrapped/share-dialog.tsx`. |
+| 2 | Sistema de Layouts | A preencher na Etapa 04. |
+| 3 | Sistema de Navegação | A preencher na Etapa 05. |
+| 4 | Loading e Streaming | A preencher na Etapa 06. |
+| 5 | Tratamento de Erros | A preencher na Etapa 07. |
+| 6 | Server Components | A preencher na Etapa 08. |
+| 7 | Integração e Busca de Dados | A preencher na Etapa 09. |
+| 8 | Sistema de Cache | A preencher na Etapa 10. |
+| 9 | Server Actions | A preencher na Etapa 11. |
+| 10 | API Routes | A preencher na Etapa 12. |
