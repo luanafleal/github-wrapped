@@ -239,7 +239,7 @@ export function StoryPreviewProgress() {
     <div aria-label="História 1 de 5" className="story-progress" role="img">
       {Array.from({ length: 5 }, (_, index) => (
         <span
-          className={`progress-segment${index === 0 ? " progress-segment--active" : ""}`}
+          className={`progress-segment${index === 0 ? " progress-segment--complete" : ""}`}
           key={index}
         />
       ))}

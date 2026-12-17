@@ -608,8 +608,24 @@ input:focus-visible {
   background: rgba(255, 255, 255, 0.36);
 }
 
-.progress-segment--active {
+.progress-segment--complete {
   background: #fff;
+}
+
+.progress-segment--current {
+  background-image: linear-gradient(#fff, #fff);
+  background-repeat: no-repeat;
+  animation: story-progress-fill 8s linear forwards;
+}
+
+@keyframes story-progress-fill {
+  from {
+    background-size: 0 100%;
+  }
+
+  to {
+    background-size: 100% 100%;
+  }
 }
 
 .story-user {
@@ -2016,6 +2032,11 @@ input:focus-visible {
   .ranking-skeleton-position,
   .ranking-skeleton-card,
   .ranking-skeleton-metric {
+    animation: none;
+  }
+
+  .progress-segment--current {
+    background-size: 100% 100%;
     animation: none;
   }
 }

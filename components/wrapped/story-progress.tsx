@@ -20,7 +20,7 @@ export function StoryProgress({ total }: StoryProgressProps) {
     >
       {Array.from({ length: total }, (_, index) => (
         <span
-          className={`progress-segment${index + 1 <= current ? " progress-segment--active" : ""}`}
+          className={`progress-segment${index + 1 < current ? " progress-segment--complete" : ""}${index + 1 === current ? " progress-segment--current" : ""}`}
           key={index}
         />
       ))}
