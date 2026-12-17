@@ -3,8 +3,13 @@
 import Link from "next/link";
 import { useEffect, useRef, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { featuredWrapped, type MockWrapped } from "@/lib/mock-data";
+import {
+  featuredWrapped,
+  type MockWrapped,
+  type StoryReactionCounts,
+} from "@/lib/mock-data";
 import { getStoryPath } from "@/lib/routes";
+import { StoryReactions } from "@/components/wrapped/story-reactions";
 
 const STORY_DURATION_MS = 8_000;
 
@@ -27,6 +32,7 @@ type StoryPlayerProps = {
   previousPath?: string;
   nextPath?: string;
   progressIndicator?: ReactNode;
+  initialReactionCounts?: StoryReactionCounts;
 };
 
 export function StoryPlayer({
@@ -35,6 +41,7 @@ export function StoryPlayer({
   previousPath,
   nextPath,
   progressIndicator,
+  initialReactionCounts,
 }: StoryPlayerProps) {
   const router = useRouter();
   const pathname = usePathname();
@@ -182,6 +189,12 @@ export function StoryPlayer({
             <span>JUN</span>
             <span>DEZ</span>
           </div>
+          {initialReactionCounts ? (
+            <StoryReactions
+              initialCounts={initialReactionCounts}
+              username={wrapped.username}
+            />
+          ) : null}
         </div>
         <div className="story-bottom">
           <span>UM COMMIT DE CADA VEZ ✳</span>

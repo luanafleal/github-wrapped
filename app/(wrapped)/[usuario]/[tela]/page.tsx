@@ -4,6 +4,7 @@ import { StoryLoading } from "@/components/wrapped/story-loading";
 import { StoryPlayer } from "@/components/wrapped/story-player";
 import {
   getStoryData,
+  getStoryReactionCounts,
   isKnownUsername,
   knownWrappedUsernames,
   normalizeUsername,
@@ -39,6 +40,7 @@ async function StoryContent({
 
   const screen = Number(tela);
   const wrapped = getStoryData(normalized);
+  const initialReactionCounts = getStoryReactionCounts(normalized, screen);
   const previousPath =
     screen === 1
       ? getWrappedPath(wrapped.username)
@@ -50,10 +52,12 @@ async function StoryContent({
 
   return (
     <StoryPlayer
+      key={`${wrapped.username}-${screen}`}
       wrapped={wrapped}
       screen={screen}
       previousPath={previousPath}
       nextPath={nextPath}
+      initialReactionCounts={initialReactionCounts}
     />
   );
 }

@@ -319,11 +319,24 @@ Compreender e aplicar a separação entre Server Components e Client Components.
 Aplicação utilizando corretamente a arquitetura de componentes do Next.js.
 
 ### Validação
-- [ ] Buscas realizadas no servidor.
-- [ ] Player interativo.
-- [ ] Reações interativas.
-- [ ] Formulário interativo.
-- [ ] Segredos não expostos ao navegador.
+- [x] Buscas realizadas no servidor.
+- [x] Player interativo.
+- [x] Reações interativas.
+- [x] Formulário interativo.
+- [x] Segredos não expostos ao navegador.
+
+### Registro da implementação
+
+- As páginas continuam como Server Components por padrão: resolvem `params`, normalizam e validam usuários e telas, acessam `lib/mock-data.ts` e calculam os caminhos anteriores e seguintes antes de passar dados serializáveis ao player.
+- O Ranking mantém dois componentes servidor assíncronos em limites `Suspense` independentes e continua sem iniciar buscas no navegador.
+- `GithubUserForm` permanece como o limite cliente do formulário; `StoryPlayer` permanece como limite do timer, teclado e navegação imperativa; `StoryReactions` é um limite pequeno e dedicado ao estado local das reações.
+- Os dados iniciais das três reações são fornecidos pela página de cada tela por `getStoryReactionCounts`; a seleção pode ser ativada, trocada ou desativada sem enviar dados ao servidor, persistir ou sobreviver à troca de tela.
+- `StoryProgress`, `StoryRouteShell`, `ShareDialog`, `Modal` e `app/error.tsx` permanecem em limites clientes auxiliares por seus hooks, APIs do navegador ou exigência do Next.js.
+- Nenhum cliente faz fetch da API do GitHub, usa credenciais ou recebe informações técnicas sensíveis.
+
+### Aprendizado
+
+Nesta etapa foi desenvolvida a separação entre dados preparados no servidor e interações executadas no navegador. Foi utilizado o recurso de Server and Client Components do Next.js 16: por padrão, páginas e layouts permanecem no servidor, enquanto `'use client'` cria apenas os limites necessários para estado, efeitos, eventos e APIs do navegador. A página servidor resolve parâmetros, valida a rota e fornece ao player e às reações objetos simples, números, textos e URLs por props serializáveis. A principal dificuldade foi preservar o player já interativo e inserir reações sem transformar toda a Story em cliente ou duplicar timer e listeners; isso foi resolvido mantendo o `StoryPlayer` como limite pequeno, criando `StoryReactions` separado e dando uma chave à instância da tela para reiniciar o estado local. Com a implementação, compreendi que o limite cliente não precisa envolver páginas inteiras e que componentes auxiliares podem continuar isolados enquanto o restante da interface permanece renderizável no servidor.
 
 ---
 
@@ -702,7 +715,7 @@ Quando não houver informação suficiente, registrar o que precisa ser confirma
 | 05 | Navegação | Implementei navegação declarativa com `Link` e navegação imperativa com `useRouter` para avanço automático, controles e teclado. O `useEffect` instala timer e listener de teclado para a Story ativa e remove esses recursos no cleanup; a URL continua sendo a fonte da tela atual. A principal dificuldade foi coordenar timer, navegação manual e modal sem iniciar transições concorrentes. Compreendi quando usar `Link` ou `useRouter` e por que cancelar timers e limpar listeners ao mudar de tela ou desmontar o player. | Concluída |
 | 06 | Loading e Streaming | Implementei `loading.tsx` e um limite `Suspense` para o conteúdo das Stories, além de dois limites irmãos no Ranking, cada qual com Server Component assíncrono, dados fictícios independentes e fallback próprio. `loading.tsx` cobre o carregamento do segmento; `Suspense` permite delimitar partes assíncronas menores, e o streaming pode enviar o shell primeiro e cada limite conforme seu conteúdo fica pronto. A principal dificuldade foi posicionar os fallbacks sem substituir o shell persistente e manter as leituras do Ranking independentes. Compreendi a diferença entre loading de rota e fallback de componente, e que o layout ancestral continua visível enquanto o conteúdo suspenso é preparado. As fixtures resolvem imediatamente, então os fallbacks do Ranking não ficam visíveis em navegação normal; não foi adicionado atraso artificial. | Concluída |
 | 07 | Tratamento de erros | Desenvolvi estados separados para conteúdo inexistente e falhas inesperadas: páginas de capa, Stories e compartilhamento validam usuários conhecidos com `normalizeUsername` e `isKnownUsername`, chamam `notFound()` e reutilizam `app/not-found.tsx`; `app/error.tsx` captura erros como Client Component, registra em console apenas em desenvolvimento e oferece um único botão “Tentar de novo” via `reset()`. Também criei `lib/github-error-classifier.ts` para classificar respostas simuladas sem fazer chamadas externas. A principal dificuldade foi demonstrar o Error Boundary sem deixar código ou constantes artificiais no projeto final e confirmar o comportamento de retry após remover a falha temporária. Compreendi que `notFound()` representa ausência e não uma exceção inesperada, que o boundary mantém o usuário em uma interface segura sem revelar detalhes técnicos e que `reset()` re-renderiza o segmento sem reload completo. Validações reais: lint, build e TypeScript passaram; o classificador aprovou os seis casos mínimos; no navegador, `/lina.codes/1`, `/lina.codes/99`, usuário inexistente, compartilhamento conhecido e compartilhamento inexistente foram conferidos; uma falha temporária mostrou o boundary, retry manteve o estado persistente enquanto a falha existia, a falha foi removida e reload confirmou que o conteúdo normal voltou. | Concluída |
-| 08 | Server Components | A preencher | Pendente |
+| 08 | Server Components | Desenvolvi a separação entre as páginas que preparam os dados fictícios no servidor e as interações do formulário, do player e das reações no navegador. Usei Server e Client Components do Next.js: páginas e layouts são servidores por padrão e passam dados serializáveis por props; `'use client'` delimita componentes que precisam de estado, eventos, hooks ou APIs do navegador. A principal dificuldade foi acrescentar as reações sem transformar toda a Story em componente cliente nem duplicar o timer e os listeners; mantive `StoryReactions` separado e preservei o `StoryPlayer` como limite interativo. Compreendi que posso manter a maior parte da interface no servidor e enviar ao cliente apenas os dados necessários à interação. Lint, TypeScript e build passaram; no navegador, confirmei formulário, player, reações, compartilhamento, 404 e ausência de overflow a 320 px. | Concluída |
 | 09 | Busca de dados | A preencher | Pendente |
 | 10 | Cache | A preencher | Pendente |
 | 11 | Server Actions | A preencher | Pendente |

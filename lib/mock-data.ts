@@ -18,6 +18,12 @@ export type RankedWrapped = {
   count: number;
 };
 
+export type StoryReactionCounts = {
+  fire: number;
+  clap: number;
+  wow: number;
+};
+
 export const featuredWrapped: MockWrapped = {
   username: "lina.codes",
   displayName: "Lina Costa",
@@ -156,4 +162,21 @@ export function getWrappedByUsername(username: string): MockWrapped {
 
 export function getStoryData(username: string): MockWrapped {
   return getWrappedByUsername(username);
+}
+
+export function getStoryReactionCounts(
+  username: string,
+  screen: number,
+): StoryReactionCounts {
+  const normalized = normalizeUsername(username);
+  const seed = [...normalized].reduce(
+    (total, character) => total + character.charCodeAt(0),
+    screen * 7,
+  );
+
+  return {
+    fire: 84 + (seed % 37),
+    clap: 61 + (seed % 29),
+    wow: 42 + (seed % 23),
+  };
 }
