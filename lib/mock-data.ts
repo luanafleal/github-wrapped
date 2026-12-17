@@ -13,6 +13,11 @@ export type MockWrapped = PopularWrapped & {
   weeklyActivity: number[];
 };
 
+export type RankedWrapped = {
+  wrapped: PopularWrapped;
+  count: number;
+};
+
 export const featuredWrapped: MockWrapped = {
   username: "lina.codes",
   displayName: "Lina Costa",
@@ -57,6 +62,36 @@ export const popularWrappeds: PopularWrapped[] = [
     accent: "blue",
   },
 ];
+
+const mockWrappedViews: Record<string, number> = {
+  "maria-builds": 1840,
+  "pedro.dev": 1265,
+  "bia.codes": 972,
+};
+
+const mockWrappedReactions: Record<string, number> = {
+  "maria-builds": 132,
+  "pedro.dev": 218,
+  "bia.codes": 164,
+};
+
+export async function getMostViewedWrappeds(): Promise<RankedWrapped[]> {
+  return popularWrappeds
+    .map((wrapped) => ({
+      wrapped,
+      count: mockWrappedViews[wrapped.username],
+    }))
+    .sort((left, right) => right.count - left.count);
+}
+
+export async function getMostReactedWrappeds(): Promise<RankedWrapped[]> {
+  return popularWrappeds
+    .map((wrapped) => ({
+      wrapped,
+      count: mockWrappedReactions[wrapped.username],
+    }))
+    .sort((left, right) => right.count - left.count);
+}
 
 export const knownWrappedUsernames = [
   featuredWrapped.username,

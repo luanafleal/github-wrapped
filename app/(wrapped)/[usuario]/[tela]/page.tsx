@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import { StoryLoading } from "@/components/wrapped/story-loading";
 import { StoryPlayer } from "@/components/wrapped/story-player";
 import {
   getStoryData,
@@ -58,7 +59,7 @@ export default function StoryPage({
   params: Promise<{ usuario: string; tela: string }>;
 }) {
   return (
-    <Suspense fallback={<p>Carregando história...</p>}>
+    <Suspense fallback={<StoryLoading />}>
       <StoryContent params={params} />
     </Suspense>
   );

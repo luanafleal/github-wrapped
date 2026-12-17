@@ -258,10 +258,22 @@ Implementar estados de carregamento e renderização progressiva.
 A aplicação deve apresentar estados de carregamento adequados enquanto os dados são obtidos.
 
 ### Validação
-- [ ] loading.tsx implementado.
-- [ ] Primeiro Suspense implementado.
-- [ ] Segundo Suspense implementado.
-- [ ] Estados de carregamento testados.
+- [x] loading.tsx implementado.
+- [x] Primeiro Suspense implementado.
+- [x] Segundo Suspense implementado.
+- [x] Estados de carregamento testados.
+
+### Registro da implementação
+
+- Criado `app/(wrapped)/[usuario]/[tela]/loading.tsx`; ele reutiliza `components/wrapped/story-loading.tsx`, um skeleton com geometria 9:16, mensagem acessível e sem dados finais. `StoryContent` permanece no próprio limite `Suspense` da página, usando o mesmo fallback.
+- O Ranking mantém cabeçalho e títulos das seções fora de dois limites `Suspense` irmãos. `MostViewedWrappeds` e `MostReactedWrappeds` são Server Components assíncronos e chamam leituras mockadas independentes de `lib/mock-data.ts`; suas listas são ordenadas por contagens fictícias próprias e usam fallbacks distintos.
+- O shell do usuário, a navegação e `StoryProgress` continuaram nos layouts persistentes; o carregamento da tela não os substitui. Os estados usam `aria-busy`, `aria-live` e mensagem de status, sem deslocar o foco.
+- Os skeletons mantêm proporções dos cards finais, quebram em uma coluna em telas menores e usam animação CSS sutil desativada em `prefers-reduced-motion`. As leituras mockadas resolvem imediatamente: os fallbacks foram verificados como limites e componentes, sem atrasos artificiais para prolongar sua exibição.
+- Arquivos alterados: `app/(wrapped)/[usuario]/[tela]/loading.tsx`, `app/(wrapped)/[usuario]/[tela]/page.tsx`, `app/(main)/ranking/page.tsx`, `components/wrapped/story-loading.tsx`, `lib/mock-data.ts`, `app/globals.css`, `README.md` e `docs/PLANO.md`.
+- Principal aprendizado: `loading.tsx` fornece o fallback automático da rota/segmento, `Suspense` define limites granulares de componentes, e streaming permite que o shell e limites irmãos independentes apareçam sem aguardar um ao outro. O layout persistente fica fora do limite do conteúdo da rota.
+- Principal dificuldade: confirmar a hierarquia de segmentos real para colocar o skeleton na área do player sem substituir a navegação e o progresso persistentes; também foi necessário separar as duas ordenações e suas fontes mockadas sem criar uma dependência entre elas.
+- A principal decisão foi não simular latência: com mocks imediatos, a duração visível do fallback é breve, sem invalidar a independência estrutural dos limites.
+- `npm run lint` e `npm run build` passaram. No navegador, usei Route Info para visualizar o `loading.tsx` das Stories; naveguei pelas telas 1–5, recarreguei diretamente uma tela e confirmei a resposta existente para tela inválida. Ranking final e fallback de Story não tiveram overflow em 320, 390, 768 e 1440 px; a preferência de movimento reduzido desativou a animação do skeleton. O Ranking exibiu as duas seções e suas contagens ordenadas; como as leituras mockadas resolvem imediatamente, seus fallbacks próprios foram verificados na estrutura e no CSS, mas não permanecem visíveis numa navegação normal, conforme esperado sem latência artificial.
 
 ---
 
@@ -669,9 +681,9 @@ O vídeo deve apresentar uma avaliação crítica baseada na experiência real d
 
 # 5. Registro de aprendizagem
 
-Ao concluir cada etapa, atualizar esta seção com um pequeno registro.
+Depois de implementar e validar cada etapa, preencher a coluna **Aprendizado** com um parágrafo explicativo baseado no que foi realmente desenvolvido e compreendido. Não inferir dificuldades ou aprendizados pessoais que não estejam registrados.
 
-O registro deve responder:
+O parágrafo deve responder:
 
 - O que foi desenvolvido?
 - Qual recurso do Next.js foi utilizado?
@@ -679,14 +691,16 @@ O registro deve responder:
 - Qual foi a principal dificuldade?
 - O que consegui compreender?
 
+Quando não houver informação suficiente, registrar o que precisa ser confirmado e manter a etapa em revisão. As etapas ainda não realizadas devem permanecer com “A preencher” e status pendente.
+
 | Etapa | Recurso / assunto | Aprendizado | Status |
 |---|---|---|---|
-| 01 | Preparação do ambiente | Node.js v22.23.2 e npm 12.0.2 verificados; scaffold Next.js 16.5.1 com App Router e TypeScript estrito. `app/page.tsx` define a rota inicial, `app/layout.tsx` envolve as páginas e `app/globals.css` contém os estilos globais. Cache Components está habilitado. Build, lint e servidor local (HTTP 200) validados. | Concluída |
-| 02 | Estrutura visual | Home com identidade visual própria, formulário com feedback local, três Wrappeds populares fictícios, capa e preview de Story implementados em componentes organizados. A home permanece Server Component; o formulário usa Client Component e estado local. Estilos globais com tokens e media queries. O overflow causado por brilhos decorativos foi identificado e corrigido; interface conferida em 320, 390, 768 e 1440 px, sem overflow horizontal. Lint, build, TypeScript e servidor local validados. Compreendi a separação entre composição estática e interação localizada, além de como efeitos visuais podem afetar a largura do documento. | Concluída |
-| 03 | Roteamento | Route Groups organizaram `/` e `/ranking` sem alterar URLs; segmentos dinâmicos renderizaram capa e telas; `generateStaticParams` pré-prerenderizou mocks conhecidos; `params` foi recebido como Promise no Next.js 16; `(.)compartilhar` e `@modal` separaram modal interceptado de página completa; `Link` e `useRouter` conectaram navegação, formulário e fechamento. | Concluída |
-| 04 | Layouts | Configurei metadata e Geist/Geist Mono no layout raiz. O shell persistente fica no layout comum de `[usuario]`; `useSelectedLayoutSegment` o limita às rotas de Stories e `StoryProgress` usa `useParams` para atualizar a etapa. A validação revelou que o layout dentro de `[tela]` ganhava uma instância por rota com Cache Components, então movi a persistência ao ancestral comum. `Suspense` protege os dados de URL, e a Home mantém um indicador estático no preview. Navegação 1–5 confirmou o mesmo nó DOM e segmentos ativos; capa/compartilhamento, viewports 1440/390/320 px, lint, TypeScript e build passaram. | Concluída |
-| 05 | Navegação | A preencher | Pendente |
-| 06 | Loading e Streaming | A preencher | Pendente |
+| 01 | Preparação do ambiente | Confirmação necessária: os registros disponíveis descrevem a criação do projeto Next.js 16.5.1 com App Router, TypeScript estrito e Cache Components, além de validações de build, lint e servidor. Eles não informam qual foi a principal dificuldade nem o que você compreendeu nessa etapa. | Revisão do aprendizado pendente |
+| 02 | Estrutura visual | Desenvolvi a Home com identidade visual própria, formulário com feedback local, Wrappeds fictícios, capa e preview de Story. Usei a separação entre Server e Client Components do Next.js: a Home compõe a interface no servidor, enquanto o formulário usa estado local no cliente para responder à interação. A principal dificuldade registrada foi o overflow horizontal causado por brilhos decorativos, que foi identificado e corrigido. Compreendi por que a interação deve ficar localizada no componente cliente e como efeitos visuais podem alterar a largura do documento e afetar a responsividade. | Concluída |
+| 03 | Roteamento | Confirmação necessária: os registros disponíveis documentam Route Groups, rotas dinâmicas, `generateStaticParams`, `params` como Promise e o compartilhamento interceptado por `(.)compartilhar` e `@modal`, além das validações. Não registram a principal dificuldade nem o que você compreendeu sobre a relação entre segmentos, URL e rotas interceptadas. | Revisão do aprendizado pendente |
+| 04 | Layouts | Desenvolvi metadata e fontes no layout raiz, além do shell persistente e do progresso das Stories nos layouts do App Router. Layouts aninhados permitem compartilhar interface entre rotas descendentes; `useSelectedLayoutSegment` limita o shell às Stories, `useParams` atualiza a tela e `Suspense` isola partes dependentes da URL. A principal dificuldade foi que, com Cache Components, o layout dentro de `[tela]` criava uma barra por rota; movê-lo para o ancestral comum `[usuario]` preservou a mesma instância, verificada no navegador. Compreendi que o posicionamento do layout na árvore de segmentos determina o que pode persistir durante a navegação. | Concluída |
+| 05 | Navegação | Implementei navegação declarativa com `Link` e navegação imperativa com `useRouter` para avanço automático, controles e teclado. O `useEffect` instala timer e listener de teclado para a Story ativa e remove esses recursos no cleanup; a URL continua sendo a fonte da tela atual. A principal dificuldade foi coordenar timer, navegação manual e modal sem iniciar transições concorrentes. Compreendi quando usar `Link` ou `useRouter` e por que cancelar timers e limpar listeners ao mudar de tela ou desmontar o player. | Concluída |
+| 06 | Loading e Streaming | Implementei `loading.tsx` e um limite `Suspense` para o conteúdo das Stories, além de dois limites irmãos no Ranking, cada qual com Server Component assíncrono, dados fictícios independentes e fallback próprio. `loading.tsx` cobre o carregamento do segmento; `Suspense` permite delimitar partes assíncronas menores, e o streaming pode enviar o shell primeiro e cada limite conforme seu conteúdo fica pronto. A principal dificuldade foi posicionar os fallbacks sem substituir o shell persistente e manter as leituras do Ranking independentes. Compreendi a diferença entre loading de rota e fallback de componente, e que o layout ancestral continua visível enquanto o conteúdo suspenso é preparado. As fixtures resolvem imediatamente, então os fallbacks do Ranking não ficam visíveis em navegação normal; não foi adicionado atraso artificial. | Concluída |
 | 07 | Tratamento de erros | A preencher | Pendente |
 | 08 | Server Components | A preencher | Pendente |
 | 09 | Busca de dados | A preencher | Pendente |
