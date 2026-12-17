@@ -22,7 +22,7 @@ async function UserCoverContent({
   const { usuario } = await params;
   const normalized = normalizeUsername(usuario);
 
-  if (!normalized) {
+  if (!normalized || !isKnownUsername(normalized)) {
     notFound();
   }
 
@@ -32,7 +32,7 @@ async function UserCoverContent({
     <main className="site-shell dynamic-page">
       <nav aria-label="Navegação da capa" className="dynamic-nav">
         <Link href="/">← Voltar ao início</Link>
-        <span>{isKnownUsername(normalized) ? "Dados fictícios" : "Demonstração neutra"}</span>
+        <span>Dados fictícios</span>
       </nav>
 
       <section className="cover-route">
@@ -46,9 +46,7 @@ async function UserCoverContent({
           </p>
           <h1>@{wrapped.username}</h1>
           <p>
-            {isKnownUsername(normalized)
-              ? `${wrapped.displayName} · retrospectiva fictícia de ${wrapped.year}.`
-              : "Este usuário não está nos dados mockados. Os números abaixo são apenas uma demonstração visual."}
+            {`${wrapped.displayName} · retrospectiva fictícia de ${wrapped.year}.`}
           </p>
           <div className="dynamic-actions">
             <Link className="primary-route-link" href={getStoryPath(wrapped.username, 1)}>

@@ -294,11 +294,11 @@ Implementar tratamento adequado para situações inesperadas.
 A aplicação deverá apresentar mensagens adequadas para erros e situações de dados inexistentes.
 
 ### Validação
-- [ ] Página 404 personalizada.
-- [ ] notFound() implementado.
-- [ ] error.tsx implementado.
-- [ ] Botão Tentar de novo.
-- [ ] Tratamento de falhas da API.
+- [x] Página 404 personalizada.
+- [x] notFound() implementado.
+- [x] error.tsx implementado.
+- [x] Botão Tentar de novo.
+- [x] Tratamento de falhas da API.
 
 ---
 
@@ -701,7 +701,7 @@ Quando não houver informação suficiente, registrar o que precisa ser confirma
 | 04 | Layouts | Desenvolvi metadata e fontes no layout raiz, além do shell persistente e do progresso das Stories nos layouts do App Router. Layouts aninhados permitem compartilhar interface entre rotas descendentes; `useSelectedLayoutSegment` limita o shell às Stories, `useParams` atualiza a tela e `Suspense` isola partes dependentes da URL. A principal dificuldade foi que, com Cache Components, o layout dentro de `[tela]` criava uma barra por rota; movê-lo para o ancestral comum `[usuario]` preservou a mesma instância, verificada no navegador. Compreendi que o posicionamento do layout na árvore de segmentos determina o que pode persistir durante a navegação. | Concluída |
 | 05 | Navegação | Implementei navegação declarativa com `Link` e navegação imperativa com `useRouter` para avanço automático, controles e teclado. O `useEffect` instala timer e listener de teclado para a Story ativa e remove esses recursos no cleanup; a URL continua sendo a fonte da tela atual. A principal dificuldade foi coordenar timer, navegação manual e modal sem iniciar transições concorrentes. Compreendi quando usar `Link` ou `useRouter` e por que cancelar timers e limpar listeners ao mudar de tela ou desmontar o player. | Concluída |
 | 06 | Loading e Streaming | Implementei `loading.tsx` e um limite `Suspense` para o conteúdo das Stories, além de dois limites irmãos no Ranking, cada qual com Server Component assíncrono, dados fictícios independentes e fallback próprio. `loading.tsx` cobre o carregamento do segmento; `Suspense` permite delimitar partes assíncronas menores, e o streaming pode enviar o shell primeiro e cada limite conforme seu conteúdo fica pronto. A principal dificuldade foi posicionar os fallbacks sem substituir o shell persistente e manter as leituras do Ranking independentes. Compreendi a diferença entre loading de rota e fallback de componente, e que o layout ancestral continua visível enquanto o conteúdo suspenso é preparado. As fixtures resolvem imediatamente, então os fallbacks do Ranking não ficam visíveis em navegação normal; não foi adicionado atraso artificial. | Concluída |
-| 07 | Tratamento de erros | A preencher | Pendente |
+| 07 | Tratamento de erros | Desenvolvi estados separados para conteúdo inexistente e falhas inesperadas: páginas de capa, Stories e compartilhamento validam usuários conhecidos com `normalizeUsername` e `isKnownUsername`, chamam `notFound()` e reutilizam `app/not-found.tsx`; `app/error.tsx` captura erros como Client Component, registra em console apenas em desenvolvimento e oferece um único botão “Tentar de novo” via `reset()`. Também criei `lib/github-error-classifier.ts` para classificar respostas simuladas sem fazer chamadas externas. A principal dificuldade foi demonstrar o Error Boundary sem deixar código ou constantes artificiais no projeto final e confirmar o comportamento de retry após remover a falha temporária. Compreendi que `notFound()` representa ausência e não uma exceção inesperada, que o boundary mantém o usuário em uma interface segura sem revelar detalhes técnicos e que `reset()` re-renderiza o segmento sem reload completo. Validações reais: lint, build e TypeScript passaram; o classificador aprovou os seis casos mínimos; no navegador, `/lina.codes/1`, `/lina.codes/99`, usuário inexistente, compartilhamento conhecido e compartilhamento inexistente foram conferidos; uma falha temporária mostrou o boundary, retry manteve o estado persistente enquanto a falha existia, a falha foi removida e reload confirmou que o conteúdo normal voltou. | Concluída |
 | 08 | Server Components | A preencher | Pendente |
 | 09 | Busca de dados | A preencher | Pendente |
 | 10 | Cache | A preencher | Pendente |

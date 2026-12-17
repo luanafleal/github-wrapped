@@ -1,5 +1,11 @@
 import { Suspense } from "react";
-import { normalizeUsername, getWrappedByUsername, knownWrappedUsernames } from "@/lib/mock-data";
+import { notFound } from "next/navigation";
+import {
+  normalizeUsername,
+  getWrappedByUsername,
+  isKnownUsername,
+  knownWrappedUsernames,
+} from "@/lib/mock-data";
 import { ShareDialog } from "@/components/wrapped/share-dialog";
 
 export function generateStaticParams() {
@@ -12,7 +18,13 @@ async function ShareContent({
   params: Promise<{ usuario: string }>;
 }) {
   const { usuario } = await params;
-  const wrapped = getWrappedByUsername(normalizeUsername(usuario));
+  const normalized = normalizeUsername(usuario);
+
+  if (!normalized || !isKnownUsername(normalized)) {
+    notFound();
+  }
+
+  const wrapped = getWrappedByUsername(normalized);
 
   return <ShareDialog mode="page" wrapped={wrapped} />;
 }

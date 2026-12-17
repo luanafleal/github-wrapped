@@ -1,14 +1,15 @@
 import { Suspense } from "react";
-import { normalizeUsername, getWrappedByUsername } from "@/lib/mock-data";
+import { notFound } from "next/navigation";
+import {
+  normalizeUsername,
+  getWrappedByUsername,
+  isKnownUsername,
+  knownWrappedUsernames,
+} from "@/lib/mock-data";
 import { ShareDialog } from "@/components/wrapped/share-dialog";
 
 export function generateStaticParams() {
-  return [
-    { usuario: "lina.codes" },
-    { usuario: "maria-builds" },
-    { usuario: "pedro.dev" },
-    { usuario: "bia.codes" },
-  ];
+  return knownWrappedUsernames.map((usuario) => ({ usuario }));
 }
 
 async function InterceptedShareContent({
@@ -17,7 +18,13 @@ async function InterceptedShareContent({
   params: Promise<{ usuario: string }>;
 }) {
   const { usuario } = await params;
-  const wrapped = getWrappedByUsername(normalizeUsername(usuario));
+  const normalized = normalizeUsername(usuario);
+
+  if (!normalized || !isKnownUsername(normalized)) {
+    notFound();
+  }
+
+  const wrapped = getWrappedByUsername(normalized);
 
   return <ShareDialog mode="modal" wrapped={wrapped} />;
 }

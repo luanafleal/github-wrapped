@@ -17,6 +17,16 @@ Abra `http://localhost:3000`.
 - `/<usuario>/<tela>`: histórias de `1` a `5`, por exemplo `/lina.codes/1`.
 - `/lina.codes/99`: tela inválida; deve renderizar o estado 404.
 
+## Testar os estados da Etapa 07
+
+- `/usuario-inexistente`: usuário inexistente; deve renderizar a página 404 personalizada.
+- `/lina.codes/99`: tela inválida; deve renderizar a página 404 personalizada.
+- `/rota-desconhecida`: rota desconhecida; deve renderizar a página 404 personalizada.
+- `/lina.codes/compartilhar`: compartilhamento conhecido; deve renderizar a versão completa.
+- `/usuario-inexistente/compartilhar`: compartilhamento inexistente; deve renderizar a página 404.
+
+Falhas inesperadas são exibidas pelo Error Boundary global em `app/error.tsx`. A interface não mostra detalhes técnicos e oferece o botão “Tentar de novo”, que usa `reset()` sem recarregar a página inteira.
+
 Para testar o compartilhamento:
 
 1. Clique em Compartilhar durante a navegação pela capa ou pelas histórias.
@@ -33,7 +43,7 @@ Para testar o compartilhamento:
 | 2 | Sistema de Layouts | Layout raiz e metadata: `app/layout.tsx`. Shell compartilhado e modal: `app/(wrapped)/[usuario]/layout.tsx`, com `components/wrapped/story-route-shell.tsx` selecionando as rotas de Stories via `useSelectedLayoutSegment`. Conteúdo e layout da tela: `app/(wrapped)/[usuario]/[tela]/layout.tsx` e `app/(wrapped)/[usuario]/[tela]/page.tsx`. Progresso persistente com `useParams` e `Suspense`: `components/wrapped/story-progress.tsx`. Preview estático: `components/wrapped/story-player.tsx` e `app/(main)/page.tsx`. Estilos: `app/globals.css`. O shell fica no ancestral comum para persistir mesmo quando muda o valor dinâmico de `[tela]`. |
 | 3 | Sistema de Navegação | Navegação declarativa com `Link` nos controles laterais e no retorno à capa; `useRouter` no avanço automático de 8 segundos e nas setas do teclado. O `StoryPlayer` cancela o timer em navegações manuais, ignora atalhos modificados e campos editáveis, e mantém a URL como fonte da tela atual. A barra permanece no layout persistente e sincronizada por `useParams`. Arquivos: `components/wrapped/story-player.tsx`, `components/wrapped/story-route-shell.tsx`, `components/wrapped/story-progress.tsx`, `app/(wrapped)/[usuario]/[tela]/page.tsx`, `lib/routes.ts` e `app/globals.css`. |
 | 4 | Loading e Streaming | `app/(wrapped)/[usuario]/[tela]/loading.tsx` e `components/wrapped/story-loading.tsx` exibem o skeleton acessível das Stories; `app/(wrapped)/[usuario]/[tela]/page.tsx` mantém `StoryContent` em seu próprio `Suspense`. `/ranking` separa “Wrappeds mais visualizados” e “Wrappeds mais reagidos” em limites irmãos, com Server Components, contagens mockadas independentes e fallbacks próprios. `app/globals.css` adapta os skeletons a mobile/desktop e reduz a animação com `prefers-reduced-motion`; layout persistente e progresso continuam no shell de `[usuario]`. |
-| 5 | Tratamento de Erros | A preencher na Etapa 07. |
+| 5 | Tratamento de Erros | Conteúdo inexistente usa `notFound()` e `app/not-found.tsx`; falhas inesperadas usam `app/error.tsx`, um `reset()` acessível e uma classificação simulada em `lib/github-error-classifier.ts`. |
 | 6 | Server Components | A preencher na Etapa 08. |
 | 7 | Integração e Busca de Dados | A preencher na Etapa 09. |
 | 8 | Sistema de Cache | A preencher na Etapa 10. |

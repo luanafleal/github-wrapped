@@ -4,6 +4,7 @@ import { StoryLoading } from "@/components/wrapped/story-loading";
 import { StoryPlayer } from "@/components/wrapped/story-player";
 import {
   getStoryData,
+  isKnownUsername,
   knownWrappedUsernames,
   normalizeUsername,
 } from "@/lib/mock-data";
@@ -28,7 +29,11 @@ async function StoryContent({
   const { usuario, tela } = await params;
   const normalized = normalizeUsername(usuario);
 
-  if (!normalized || !isValidStoryScreen(tela)) {
+  if (
+    !normalized ||
+    !isKnownUsername(normalized) ||
+    !isValidStoryScreen(tela)
+  ) {
     notFound();
   }
 
